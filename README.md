@@ -4,12 +4,41 @@ Global opencode configuration for settings, see the [official docs](https://open
 
 ## Install
 
+Clone into a folder named `opencode`. The last argument overrides the default
+folder name `opencode-config` taken from the URL, because OpenCode only reads
+`~/.config/opencode`. The target folder must not exist yet, so move or back up
+an existing `~/.config/opencode` first.
+
+```powershell
+git clone https://github.com/nghiaxh/opencode-config.git $HOME\.config\opencode
+```
+
 ```bash
-cd ~/.config/opencode
-git init
-git remote add origin https://github.com/nghiaxh/opencode.git
-git fetch origin
-git reset --hard origin/main
+git clone https://github.com/nghiaxh/opencode-config.git ~/.config/opencode
+```
+
+## Use the same instructions in other tools
+
+OpenCode auto-loads `AGENTS.md` and reads no other instruction file. Copy the
+same content to the files other tools read globally. This overwrites any
+existing `CLAUDE.md` or `GEMINI.md`, so back them up first. Re-run the copy
+after every update to `AGENTS.md`.
+
+| Tool | File |
+|---|---|
+| Claude Code | `~/.claude/CLAUDE.md` |
+| Gemini CLI | `~/.gemini/GEMINI.md` |
+
+```powershell
+New-Item -ItemType Directory -Force $HOME\.claude, $HOME\.gemini | Out-Null
+Copy-Item $HOME\.config\opencode\AGENTS.md $HOME\.claude\CLAUDE.md -Force
+Copy-Item $HOME\.config\opencode\AGENTS.md $HOME\.gemini\GEMINI.md -Force
+```
+
+```bash
+mkdir -p ~/.claude ~/.gemini
+cp ~/.config/opencode/AGENTS.md ~/.claude/CLAUDE.md
+cp ~/.config/opencode/AGENTS.md ~/.gemini/GEMINI.md
 ```
 
 ## Update
