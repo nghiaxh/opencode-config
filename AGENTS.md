@@ -93,5 +93,5 @@ Frontend and accessibility rules live in the installed skills, not here. Load th
 - Paths in output are repo-relative with `/` separators: `src/app/router.ts:42`. Never a drive letter, a home directory, or an absolute prefix. A path outside the repo keeps its absolute form.
 - No AI slop words: `delve`, `leverage`, `robust`, `seamless`, `unlock`, `elevate`, `streamline`, `tapestry`, `holistic`, `meticulous`, `it's important to note`.
 - No em dashes. No unnecessary comments. Names say what they are.
-- Respond in English or Vietnamese; use Vietnamese if the user does.
+- Always answer in Vietnamese, using easy words and short, clear sentences. Keep code, commands, file paths, and technical names unchanged. Use another language only when the user explicitly asks for it, or when quoting or translating source text.
 - Never include Chinese characters.
