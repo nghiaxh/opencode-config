@@ -79,22 +79,6 @@ Do not commit, push, or rewrite history unless asked.
 
 ## Routing
 
-### Commands
-
-Slash commands live in `~/.config/opencode/commands/` globally and `.opencode/commands/` per project. Use the matching command; do not reimplement its steps in the session.
-
-| Command | Use when |
-|---|---|
-| `/lazy-search` | Locate the code a topic touches, file:line only |
-| `/lazy-prompt` | Turning a task into per-branch implementation prompts an agent can run cold, read-only |
-| `/lazy-commit` | Splitting working-tree changes into separate conventional commits per change type |
-| `/lazy-audit` | Scanning the whole repo for deletable debt, delete-first, read-only |
-| `/lazy-polish` | Polishing the code that stays: names, flow, shape, boundary, scale, fit, depth, locality, reuse |
-| `/lazy-noslop` | Turning an AI-looking screen into a designed one: audit the signs, set a direction, fix in passes |
-| `/lazy-test` | Running the check that exists and naming the paths it did not cover |
-
-`/lazy-search` finds where a topic lives, `/lazy-prompt` turns the work into small independent branches an agent can run cold, then `/lazy-audit` cuts code, `/lazy-polish` polishes what survives, `/lazy-noslop` fixes a screen that looks AI-made, `/lazy-test` proves it, `/lazy-commit` splits it. They do not overlap.
-
 ### Skills
 
 OpenCode discovers skills from `~/.config/opencode/skills` globally and `.opencode/skills` per project; `~/.agents/skills` and `~/.claude/skills` are compatibility sources with lower precedence. `npx skills add <repo> -s <name> -g -a opencode` installs into `~/.config/opencode/skills`. Load one with the `skill` tool using its **ID**, the installed directory name, not the frontmatter `name`. Never guess the ID from the display name.
